@@ -5,14 +5,16 @@ import {
   Calendar,
   Check,
   CheckCircle2,
+  Clock,
   Copy,
   Mail,
 } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
-import { STUDIO_BOOKING_URL, STUDIO_EMAIL } from '../data/studioContent';
+import { STUDIO_BOOKING_URL, STUDIO_EMAIL, STUDIO_TIMEZONE } from '../data/studioContent';
 import {
   buildEnquiryMailtoUrl,
   buildEnquiryPlainText,
+  formatLocalStudioTime,
   submitWeb3FormsEnquiry,
   validateEnquiryField,
   validateEnquiryForm,
@@ -71,6 +73,16 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
   const [submissionResult, setSubmissionResult] = useState<SubmissionResult | null>(null);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [copiedDraft, setCopiedDraft] = useState(false);
+  const [studioClock, setStudioClock] = useState(() =>
+    formatLocalStudioTime(new Date(), STUDIO_TIMEZONE, 'Manila')
+  );
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setStudioClock(formatLocalStudioTime(new Date(), STUDIO_TIMEZONE, 'Manila'));
+    }, 30000);
+    return () => window.clearInterval(timer);
+  }, []);
 
   const resetTouched = () =>
     setTouched({
@@ -135,6 +147,14 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
     }
     setCopiedDraft(true);
     window.setTimeout(() => setCopiedDraft(false), 2400);
+  };
+
+  const handleUseBrowserTimeZone = () => {
+    const localClock = formatLocalStudioTime(new Date());
+    setFormData((prev) => ({
+      ...prev,
+      location: prev.location.trim() || localClock.city,
+    }));
   };
 
   const triggerMailtoFallback = (snapshot: EnquiryFormData, fallbackFromError: boolean) => {
@@ -208,7 +228,7 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16 items-start">
           {/* Left column: Intro & direct studio channels */}
           <div className="lg:col-span-5">
-            <SectionEyebrow number="5" label="Start a project" />
+            <SectionEyebrow number="6" label="Start a project" />
             <h2 className="mt-5 text-[clamp(1.85rem,4vw,3.25rem)] font-bold leading-[1.09] tracking-[-0.035em] text-[var(--ink)] [text-wrap:balance]">
               Have a project in mind? Let’s make a good thing.
             </h2>
@@ -216,7 +236,12 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
               Tell us what you are building, your timeline, and where you want to take your brand next. We review every enquiry directly and reply within one business day.
             </p>
 
-            <div className="mt-9 space-y-5 border-t border-[var(--border)] pt-8">
+            <div className="mt-6 inline-flex items-center gap-2 text-[0.875rem] font-medium text-[var(--muted)] tabular-nums">
+              <Clock className="h-4 w-4 text-[var(--accent)] shrink-0" aria-hidden="true" />
+              <span>Studio time: {studioClock.fullLabel} (PHT) · Worldwide remote</span>
+            </div>
+
+            <div className="mt-8 space-y-5 border-t border-[var(--border)] pt-8">
               <div className="flex items-start justify-between gap-4">
                 <div className="flex items-start gap-3.5">
                   <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[var(--accent-soft)] text-[var(--accent)] shrink-0">
@@ -228,7 +253,7 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                     </p>
                     <a
                       href={`mailto:${STUDIO_EMAIL}`}
-                      className="text-[1rem] font-semibold text-[var(--ink)] transition-colors hover:text-[var(--accent)]"
+                      className="text-[1rem] font-semibold text-[var(--ink)] transition-colors hover:text-[var(--accent)] rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
                     >
                       {STUDIO_EMAIL}
                     </a>
@@ -238,7 +263,7 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                   type="button"
                   onClick={handleCopyEmail}
                   aria-label="Copy studio email address"
-                  className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3.5 text-[0.8125rem] font-semibold text-[var(--ink)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] cursor-pointer whitespace-nowrap shrink-0"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3.5 text-[0.8125rem] font-semibold text-[var(--ink)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
                 >
                   {copiedEmail ? (
                     <>
@@ -269,7 +294,7 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                         Book a free 15-min discovery call
                       </p>
                       <p className="mt-0.5 text-[0.8125rem] text-[var(--muted)]">
-                        Instant invite via Cal.com
+                        Instant calendar invite via Cal.com
                       </p>
                     </div>
                   </div>
@@ -277,7 +302,7 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                     href={STUDIO_BOOKING_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex h-9 w-fit items-center gap-1.5 rounded-full bg-[var(--accent)] px-4 text-[0.8125rem] font-semibold text-[var(--accent-ink)] transition-colors hover:bg-[var(--accent-hover)] whitespace-nowrap shrink-0"
+                    className="inline-flex h-10 w-fit items-center gap-1.5 rounded-full bg-[var(--accent)] px-4 text-[0.8125rem] font-semibold text-[var(--accent-ink)] transition-colors hover:bg-[var(--accent-hover)] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
                   >
                     <span>Book a call</span>
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -594,12 +619,21 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                     </div>
 
                     <div>
-                      <label
-                        htmlFor="enquiry-location"
-                        className="block text-[0.8125rem] font-semibold text-[var(--ink)]"
-                      >
-                        City or time zone
-                      </label>
+                      <div className="flex items-center justify-between gap-2">
+                        <label
+                          htmlFor="enquiry-location"
+                          className="block text-[0.8125rem] font-semibold text-[var(--ink)]"
+                        >
+                          City or time zone
+                        </label>
+                        <button
+                          type="button"
+                          onClick={handleUseBrowserTimeZone}
+                          className="text-[0.75rem] font-semibold text-[var(--accent-text)] hover:text-[var(--accent-hover)] transition-colors cursor-pointer rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+                        >
+                          Detect time zone
+                        </button>
+                      </div>
                       <input
                         id="enquiry-location"
                         name="location"

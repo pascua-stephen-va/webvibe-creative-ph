@@ -319,8 +319,47 @@ test('project filtering, featured selection, and adjacent project lookup work cl
   assert.equal(adjFirst.next?.slug, 'b');
 });
 
+test('resolveActiveNavKey prevents conflicting active states across routes and home sections', async () => {
+  const { resolveActiveNavKey } = await import('./studioLogic');
 
+  assert.equal(resolveActiveNavKey('work', 'services'), 'work');
+  assert.equal(resolveActiveNavKey('case-study', 'studio'), 'work');
+  assert.equal(resolveActiveNavKey('not-found', 'top'), null);
 
+  assert.equal(resolveActiveNavKey('home', 'top'), 'home');
+  assert.equal(resolveActiveNavKey('home', 'work'), 'home');
+  assert.equal(resolveActiveNavKey('home', 'studio'), 'studio');
+  assert.equal(resolveActiveNavKey('home', 'services'), 'services');
+  assert.equal(resolveActiveNavKey('home', 'process'), 'process');
+  assert.equal(resolveActiveNavKey('home', 'faq'), 'process');
+  assert.equal(resolveActiveNavKey('home', 'contact'), 'contact');
+});
 
+test('getRouteSeoMeta returns unique titles, descriptions, and canonical URLs per route', async () => {
+  const { getRouteSeoMeta } = await import('./studioLogic');
+  const sampleStudies = [
+    {
+      slug: 'vibebill',
+      title: 'VibeBill',
+      shortDescription: 'Print-ready billing portal for VA Level III trainers.',
+      category: 'Billing & Statement Portal',
+    },
+  ];
 
+  const homeMeta = getRouteSeoMeta({ view: 'home' }, sampleStudies, 'https://webvi.be');
+  assert.equal(homeMeta.canonicalUrl, 'https://webvi.be/');
+  assert.equal(homeMeta.ogType, 'website');
 
+  const workMeta = getRouteSeoMeta({ view: 'work' }, sampleStudies, 'https://webvi.be');
+  assert.equal(workMeta.title, 'Work — WebVibe Studio');
+  assert.equal(workMeta.canonicalUrl, 'https://webvi.be/work');
+
+  const studyMeta = getRouteSeoMeta(
+    { view: 'case-study', slug: 'vibebill' },
+    sampleStudies,
+    'https://webvi.be'
+  );
+  assert.equal(studyMeta.title, 'VibeBill — WebVibe Studio');
+  assert.equal(studyMeta.canonicalUrl, 'https://webvi.be/work/vibebill');
+  assert.equal(studyMeta.ogType, 'article');
+});

@@ -11,6 +11,7 @@
   --accent: #532BFD;
   --accent-hover: #421DE0;
   --accent-ink: #FFFFFF;
+  --accent-text: #532BFD;
   --accent-soft: #ECE8FF;
   --border: #E5E7EF;
   --nav-glass: rgba(255, 255, 255, 0.84);
@@ -29,7 +30,8 @@
   --accent: #532BFD;
   --accent-hover: #6743FF;
   --accent-ink: #FFFFFF;
-  --accent-soft: rgba(83, 43, 253, 0.18);
+  --accent-text: #B4A5FF;
+  --accent-soft: rgba(83, 43, 253, 0.22);
   --border: #29334F;
   --nav-glass: rgba(17, 26, 51, 0.84);
   --shadow-nav: 0 16px 40px rgba(0, 0, 0, 0.45);
@@ -39,7 +41,6 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 104px;
     background-color: var(--bg);
     color: var(--ink);
     font-family: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;

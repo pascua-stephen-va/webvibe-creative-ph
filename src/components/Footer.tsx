@@ -1,5 +1,5 @@
 import type { MouseEvent } from 'react';
-import { NAV_LINKS, STUDIO_EMAIL } from '../data/studioContent';
+import { FOOTER_LINKS, STUDIO_EMAIL } from '../data/studioContent';
 import { buildAppPath } from '../utils/studioLogic';
 import { WebVibeLogo } from './WebVibeLogo';
 
@@ -33,7 +33,7 @@ export function Footer({ onNavigate }: FooterProps) {
               href={homeHref}
               onClick={(e) => handleLinkClick(e, '/')}
               aria-label="WebVibe Studio home"
-              className="w-fit"
+              className="w-fit rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
             >
               <WebVibeLogo />
             </a>
@@ -41,7 +41,7 @@ export function Footer({ onNavigate }: FooterProps) {
               Boutique web design &amp; development studio ·{' '}
               <a
                 href={`mailto:${STUDIO_EMAIL}`}
-                className="font-medium text-[var(--ink)] hover:text-[var(--accent)] transition-colors"
+                className="font-medium text-[var(--ink)] hover:text-[var(--accent)] transition-colors rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
               >
                 {STUDIO_EMAIL}
               </a>
@@ -52,12 +52,12 @@ export function Footer({ onNavigate }: FooterProps) {
             aria-label="Footer navigation"
             className="flex flex-wrap items-center gap-x-7 gap-y-3 text-[0.875rem] font-medium text-[var(--muted)]"
           >
-            {NAV_LINKS.map((item) => (
+            {FOOTER_LINKS.map((item) => (
               <a
-                key={item.href}
+                key={item.id}
                 href={buildAppPath(item.routePath, baseUrl, item.sectionId)}
                 onClick={(e) => handleLinkClick(e, item.routePath, item.sectionId)}
-                className="transition-colors hover:text-[var(--ink)] whitespace-nowrap"
+                className="rounded-sm transition-colors hover:text-[var(--ink)] whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
               >
                 {item.label}
               </a>

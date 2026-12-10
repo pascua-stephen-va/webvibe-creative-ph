@@ -26,7 +26,7 @@ export function ProcessSection() {
             >
               <div>
                 <div className="flex items-center justify-between text-[0.8125rem] font-semibold">
-                  <span className="font-['Plus_Jakarta_Sans'] text-[1.75rem] font-bold text-[var(--accent)] tabular-nums">
+                  <span className="font-['Plus_Jakarta_Sans'] text-[1.75rem] font-bold text-[var(--accent-text)] tabular-nums">
                     {step.number}
                   </span>
                   <span className="text-[var(--muted)]">{step.phase}</span>

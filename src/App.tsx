@@ -5,6 +5,7 @@ import { CaseStudiesSection } from './components/CaseStudiesSection';
 import { CaseStudyPage } from './components/CaseStudyPage';
 import { ContactSection } from './components/ContactSection';
 import { DetailModal } from './components/DetailModal';
+import { FaqSection } from './components/FaqSection';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
@@ -13,17 +14,20 @@ import { ProcessSection } from './components/ProcessSection';
 import { SectionReveal } from './components/SectionReveal';
 import { ServicesSection } from './components/ServicesSection';
 import { WorkPage } from './components/WorkPage';
-import { CASE_STUDIES } from './data/studioContent';
+import { CASE_STUDIES, STUDIO_SITE_URL } from './data/studioContent';
 import {
   buildAppPath,
   getNextTheme,
   getProjectBySlug,
+  getRouteSeoMeta,
   parseAppRoute,
+  resolveActiveNavKey,
   resolveInitialTheme,
   type ThemeMode,
 } from './utils/studioLogic';
 
 const THEME_STORAGE_KEY = 'webvibe-studio-theme';
+const HOME_SECTION_IDS = ['top', 'studio', 'work', 'services', 'process', 'faq', 'contact'] as const;
 
 function readInitialTheme(): ThemeMode {
   if (typeof window === 'undefined') return 'light';
@@ -35,12 +39,20 @@ function readInitialTheme(): ThemeMode {
   }
 }
 
+function updateHeadTag(selector: string, attr: 'content' | 'href', value: string) {
+  const el = document.querySelector(selector);
+  if (el) {
+    el.setAttribute(attr, value);
+  }
+}
+
 export default function App() {
   const baseUrl = import.meta.env.BASE_URL;
   const [theme, setTheme] = useState<ThemeMode>(readInitialTheme);
   const [pathname, setPathname] = useState<string>(() =>
     typeof window !== 'undefined' ? window.location.pathname : '/'
   );
+  const [activeHomeSection, setActiveHomeSection] = useState<string>('top');
   const [studioModalOpen, setStudioModalOpen] = useState(false);
   const [selectedService, setSelectedService] = useState('Website Design & Build');
 
@@ -48,6 +60,10 @@ export default function App() {
   const activeCaseStudy = useMemo(
     () => (route.view === 'case-study' ? getProjectBySlug(CASE_STUDIES, route.slug) : undefined),
     [route]
+  );
+  const activeNavKey = useMemo(
+    () => resolveActiveNavKey(route.view, activeHomeSection),
+    [route.view, activeHomeSection]
   );
 
   useEffect(() => {
@@ -58,10 +74,7 @@ export default function App() {
     } else {
       root.classList.remove('dark');
     }
-    const metaTheme = document.querySelector('meta[name="theme-color"]');
-    if (metaTheme) {
-      metaTheme.setAttribute('content', theme === 'dark' ? '#080D20' : '#F7F8FC');
-    }
+    updateHeadTag('meta[name="theme-color"]', 'content', theme === 'dark' ? '#080D20' : '#F7F8FC');
     try {
       window.localStorage.setItem(THEME_STORAGE_KEY, theme);
     } catch {
@@ -72,22 +85,73 @@ export default function App() {
   useEffect(() => {
     const handlePopState = () => {
       setPathname(window.location.pathname);
+      const hash = window.location.hash.replace(/^#/, '');
+      setActiveHomeSection(hash || 'top');
     };
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
   useEffect(() => {
-    if (route.view === 'work') {
-      document.title = 'Work — WebVibe Studio';
-    } else if (route.view === 'case-study' && activeCaseStudy) {
-      document.title = `${activeCaseStudy.title} — WebVibe Studio`;
-    } else if (route.view === 'not-found' || (route.view === 'case-study' && !activeCaseStudy)) {
-      document.title = 'Page Not Found — WebVibe Studio';
-    } else {
-      document.title = 'WebVibe Studio — Boutique Web Design & Development Agency';
+    const seo = getRouteSeoMeta(route, CASE_STUDIES, STUDIO_SITE_URL);
+    document.title = seo.title;
+    updateHeadTag('meta[name="description"]', 'content', seo.description);
+    updateHeadTag('meta[property="og:title"]', 'content', seo.title);
+    updateHeadTag('meta[property="og:description"]', 'content', seo.description);
+    updateHeadTag('meta[property="og:type"]', 'content', seo.ogType);
+    updateHeadTag('meta[property="og:url"]', 'content', seo.canonicalUrl);
+    updateHeadTag('meta[name="twitter:title"]', 'content', seo.title);
+    updateHeadTag('meta[name="twitter:description"]', 'content', seo.description);
+    updateHeadTag('link[rel="canonical"]', 'href', seo.canonicalUrl);
+  }, [route]);
+
+  useEffect(() => {
+    if (route.view !== 'home') {
+      return;
     }
-  }, [route, activeCaseStudy]);
+
+    let rafId = 0;
+
+    const syncActiveSection = () => {
+      rafId = 0;
+      if (window.scrollY < 80) {
+        setActiveHomeSection('top');
+        return;
+      }
+
+      const nearBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 48;
+      if (nearBottom) {
+        setActiveHomeSection('contact');
+        return;
+      }
+
+      const activationLine = Math.min(260, Math.round(window.innerHeight * 0.34));
+      let currentSection = 'top';
+      for (const id of HOME_SECTION_IDS) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        if (el.getBoundingClientRect().top <= activationLine) {
+          currentSection = id;
+        }
+      }
+      setActiveHomeSection(currentSection);
+    };
+
+    const handleScroll = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(syncActiveSection);
+    };
+
+    syncActiveSection();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, [route.view]);
 
   const scrollToSection = useCallback((sectionId: string) => {
     window.setTimeout(() => {
@@ -107,6 +171,10 @@ export default function App() {
       setPathname(buildAppPath(routePath, baseUrl));
       setStudioModalOpen(false);
 
+      if (routePath === '/') {
+        setActiveHomeSection(sectionId || 'top');
+      }
+
       if (sectionId) {
         scrollToSection(sectionId);
       } else {
@@ -120,6 +188,7 @@ export default function App() {
   useEffect(() => {
     const hash = window.location.hash.replace(/^#/, '');
     if (route.view === 'home' && hash) {
+      setActiveHomeSection(hash);
       scrollToSection(hash);
     }
   }, [route.view, scrollToSection]);
@@ -144,7 +213,11 @@ export default function App() {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.22 }}
         >
-          <Hero theme={theme} />
+          <Hero
+            theme={theme}
+            onNavigateWork={() => navigateTo('/work')}
+            onNavigateContact={() => navigateTo('/', 'contact')}
+          />
           <SectionReveal>
             <AboutSection onOpenStudioModal={() => setStudioModalOpen(true)} />
           </SectionReveal>
@@ -159,6 +232,9 @@ export default function App() {
           </SectionReveal>
           <SectionReveal>
             <ProcessSection />
+          </SectionReveal>
+          <SectionReveal>
+            <FaqSection />
           </SectionReveal>
           <SectionReveal>
             <ContactSection preselectedService={selectedService} />
@@ -226,14 +302,21 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen bg-[var(--bg)] text-[var(--ink)]">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:inline-flex focus:items-center focus:rounded-full focus:bg-[var(--accent)] focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg focus:outline-2 focus:outline-offset-2 focus:outline-white"
+        >
+          Skip to main content
+        </a>
+
         <Header
           theme={theme}
           onToggleTheme={handleToggleTheme}
-          activeView={route.view}
+          activeNavKey={activeNavKey}
           onNavigate={navigateTo}
         />
 
-        <main>
+        <main id="main-content" tabIndex={-1} className="focus:outline-none">
           <AnimatePresence mode="wait">{renderMainContent()}</AnimatePresence>
         </main>
 

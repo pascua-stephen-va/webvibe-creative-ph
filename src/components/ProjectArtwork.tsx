@@ -1,12 +1,6 @@
 import { useState } from 'react';
 import type { CaseStudy } from '../data/studioContent';
 
-interface ProjectArtworkProps {
-  study: CaseStudy;
-  zoomOnGroupHover?: boolean;
-  className?: string;
-}
-
 function TaskScriptArtwork({ zoomOnGroupHover }: { zoomOnGroupHover: boolean }) {
   return (
     <div
@@ -130,8 +124,14 @@ function TaskPulseArtwork({ zoomOnGroupHover }: { zoomOnGroupHover: boolean }) {
 export function ProjectArtwork({
   study,
   zoomOnGroupHover = false,
+  priority = false,
   className = '',
-}: ProjectArtworkProps) {
+}: {
+  study: CaseStudy;
+  zoomOnGroupHover?: boolean;
+  priority?: boolean;
+  className?: string;
+}) {
   const [failed, setFailed] = useState(false);
 
   if (study.artworkVariant === 'taskscript') {
@@ -159,8 +159,11 @@ export function ProjectArtwork({
     <img
       src={study.imageSrc}
       alt={study.imageAlt}
+      width={1200}
+      height={896}
       referrerPolicy="no-referrer"
-      loading="lazy"
+      loading={priority ? 'eager' : 'lazy'}
+      decoding={priority ? 'sync' : 'async'}
       onError={() => setFailed(true)}
       className={`h-full w-full object-cover ${
         zoomOnGroupHover

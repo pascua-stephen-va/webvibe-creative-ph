@@ -2,6 +2,7 @@ import { Check } from 'lucide-react';
 import { SERVICES } from '../data/studioContent';
 import { RollButton } from './RollButton';
 import { SectionEyebrow } from './SectionEyebrow';
+import { Card } from './ui/card';
 
 interface ServicesSectionProps {
   onSelectService: (serviceValue: string) => void;
@@ -28,18 +29,21 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
               Websites shaped around the way you work.
             </h2>
           </div>
-          <p className="max-w-[42ch] text-[0.9625rem] leading-[1.65] text-[var(--muted)]">
-            Every engagement is scoped cleanly from strategy through launch—without agency handoffs or bloated retainers.
+          <p className="max-w-[44ch] text-[0.9625rem] leading-[1.65] text-[var(--muted)]">
+            Every engagement includes fixed written scope, senior design and code, and clear weekly milestones from kickoff through launch.
           </p>
         </div>
 
-        {/* Asymmetric Bento Grid */}
+        {/* Asymmetric Bento Grid built on shared Card pattern */}
         <div className="mt-12 sm:mt-16 grid grid-cols-1 gap-6 lg:grid-cols-12">
           {/* Primary flagship capability — 7 columns */}
-          <article className="lg:col-span-7 flex flex-col justify-between rounded-[24px] border border-[var(--border)] bg-[var(--surface)] p-7 sm:p-9 transition-colors duration-200 hover:border-[var(--accent)]">
+          <Card
+            interactive
+            className="lg:col-span-7 flex flex-col justify-between p-7 sm:p-9"
+          >
             <div>
-              <div className="flex items-center justify-between gap-4 text-[0.8125rem] font-medium text-[var(--muted)]">
-                <span className="font-bold text-[var(--accent)] tabular-nums">
+              <div className="flex flex-wrap items-center justify-between gap-3 text-[0.8125rem] font-medium text-[var(--muted)]">
+                <span className="font-bold text-[var(--accent-text)] tabular-nums">
                   {primaryService.index}. Flagship Engagement
                 </span>
                 <span>Typical timeline · {primaryService.timeline}</span>
@@ -48,6 +52,10 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
               <h3 className="mt-4 text-[1.65rem] sm:text-[1.95rem] font-bold tracking-[-0.03em] text-[var(--ink)]">
                 {primaryService.title}
               </h3>
+
+              <p className="mt-1.5 text-[0.875rem] font-semibold text-[var(--ink)]/85">
+                Best for: <span className="font-normal text-[var(--muted)]">{primaryService.idealFor}</span>
+              </p>
 
               <p className="mt-3 max-w-[56ch] text-[1rem] leading-[1.68] text-[var(--muted)]">
                 {primaryService.summary}
@@ -60,7 +68,7 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
                     className="flex items-start gap-2.5 text-[0.9rem] leading-[1.5] text-[var(--ink)]"
                   >
                     <Check
-                      className="mt-1 h-4 w-4 shrink-0 text-[var(--accent)]"
+                      className="mt-1 h-4 w-4 shrink-0 text-[var(--accent-text)]"
                       aria-hidden="true"
                     />
                     <span>{item}</span>
@@ -69,7 +77,7 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
               </ul>
             </div>
 
-            <div className="mt-8 flex flex-wrap items-center justify-between gap-4 pt-2">
+            <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border)] pt-6">
               <span className="text-[0.875rem] font-medium text-[var(--muted)]">
                 {primaryService.outcome}
               </span>
@@ -80,13 +88,16 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
                 onClick={() => handleChoose(primaryService.serviceValue)}
               />
             </div>
-          </article>
+          </Card>
 
           {/* Refresh capability — 5 columns */}
-          <article className="lg:col-span-5 flex flex-col justify-between rounded-[24px] border border-[var(--border)] bg-[var(--surface)] p-7 sm:p-9 transition-colors duration-200 hover:border-[var(--accent)]">
+          <Card
+            interactive
+            className="lg:col-span-5 flex flex-col justify-between p-7 sm:p-9"
+          >
             <div>
-              <div className="flex items-center justify-between gap-4 text-[0.8125rem] font-medium text-[var(--muted)]">
-                <span className="font-bold text-[var(--accent)] tabular-nums">
+              <div className="flex flex-wrap items-center justify-between gap-3 text-[0.8125rem] font-medium text-[var(--muted)]">
+                <span className="font-bold text-[var(--accent-text)] tabular-nums">
                   {refreshService.index}. Rapid Elevation
                 </span>
                 <span>{refreshService.timeline}</span>
@@ -95,6 +106,10 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
               <h3 className="mt-4 text-[1.55rem] sm:text-[1.75rem] font-bold tracking-[-0.03em] text-[var(--ink)]">
                 {refreshService.title}
               </h3>
+
+              <p className="mt-1.5 text-[0.875rem] font-semibold text-[var(--ink)]/85">
+                Best for: <span className="font-normal text-[var(--muted)]">{refreshService.idealFor}</span>
+              </p>
 
               <p className="mt-3 text-[0.9625rem] leading-[1.68] text-[var(--muted)]">
                 {refreshService.summary}
@@ -107,7 +122,7 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
                     className="flex items-start gap-2.5 text-[0.9rem] leading-[1.5] text-[var(--ink)]"
                   >
                     <Check
-                      className="mt-1 h-4 w-4 shrink-0 text-[var(--accent)]"
+                      className="mt-1 h-4 w-4 shrink-0 text-[var(--accent-text)]"
                       aria-hidden="true"
                     />
                     <span>{item}</span>
@@ -116,7 +131,7 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
               </ul>
             </div>
 
-            <div className="mt-8">
+            <div className="mt-8 border-t border-[var(--border)] pt-6">
               <RollButton
                 label={refreshService.ctaLabel}
                 variant="surface"
@@ -124,14 +139,14 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
                 onClick={() => handleChoose(refreshService.serviceValue)}
               />
             </div>
-          </article>
+          </Card>
 
           {/* Ongoing Care capability — Full 12-column editorial band */}
-          <article className="lg:col-span-12 rounded-[24px] border border-[var(--border)] bg-[var(--surface)] p-7 sm:p-9 transition-colors duration-200 hover:border-[var(--accent)]">
+          <Card interactive className="lg:col-span-12 p-7 sm:p-9">
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
               <div className="lg:col-span-5">
                 <div className="flex items-center gap-3 text-[0.8125rem] font-medium text-[var(--muted)]">
-                  <span className="font-bold text-[var(--accent)] tabular-nums">
+                  <span className="font-bold text-[var(--accent-text)] tabular-nums">
                     {careService.index}. Continuous Momentum
                   </span>
                   <span aria-hidden="true">·</span>
@@ -140,6 +155,9 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
                 <h3 className="mt-3 text-[1.5rem] sm:text-[1.75rem] font-bold tracking-[-0.03em] text-[var(--ink)]">
                   {careService.title}
                 </h3>
+                <p className="mt-1.5 text-[0.875rem] font-semibold text-[var(--ink)]/85">
+                  Best for: <span className="font-normal text-[var(--muted)]">{careService.idealFor}</span>
+                </p>
                 <p className="mt-2.5 text-[0.9625rem] leading-[1.65] text-[var(--muted)]">
                   {careService.summary}
                 </p>
@@ -152,7 +170,7 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
                     className="flex items-start gap-2.5 text-[0.9rem] leading-[1.5] text-[var(--ink)]"
                   >
                     <Check
-                      className="mt-1 h-4 w-4 shrink-0 text-[var(--accent)]"
+                      className="mt-1 h-4 w-4 shrink-0 text-[var(--accent-text)]"
                       aria-hidden="true"
                     />
                     <span>{item}</span>
@@ -169,7 +187,7 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
                 />
               </div>
             </div>
-          </article>
+          </Card>
         </div>
       </div>
     </section>

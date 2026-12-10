@@ -383,7 +383,12 @@ export function HeroShaderCanvas({ theme }: HeroShaderCanvasProps) {
 
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
-      const dpr = isSoftwareGl ? 0.85 : Math.min(window.devicePixelRatio || 1, 1.75);
+      const isNarrowViewport = window.innerWidth < 768;
+      const dpr = isSoftwareGl
+        ? 0.85
+        : isNarrowViewport
+        ? 1
+        : Math.min(window.devicePixelRatio || 1, 1.75);
       const width = Math.max(1, Math.floor(rect.width * dpr));
       const height = Math.max(1, Math.floor(rect.height * dpr));
       if (canvas.width !== width || canvas.height !== height) {
@@ -436,7 +441,7 @@ export function HeroShaderCanvas({ theme }: HeroShaderCanvasProps) {
       gl.drawArrays(gl.TRIANGLES, 0, 6);
     };
 
-    const minFrameInterval = isSoftwareGl ? 120 : 16;
+    const minFrameInterval = isSoftwareGl ? 120 : window.innerWidth < 768 ? 33 : 16;
 
     const tick = (now: number) => {
       const themeAnimating = Math.abs(themeTargetRef.current - currentDark) > 0.002;

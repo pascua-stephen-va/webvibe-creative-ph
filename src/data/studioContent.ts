@@ -8,6 +8,7 @@ import taskAdjustImg from '../assets/images/project_taskadjust_1796907657816.jpg
 import scriptToSceneImg from '../assets/images/project_script_to_scene_1796907659032.jpg';
 
 export interface NavItem {
+  id: 'home' | 'studio' | 'work' | 'services' | 'process' | 'contact';
   label: string;
   href: string;
   routePath: string;
@@ -44,6 +45,7 @@ export interface CaseStudy {
   summary: string;
   challenge: string;
   solution: string;
+  outcome: string;
   highlights: ProjectHighlight[];
   deliverables: string[];
   serviceKey: string;
@@ -53,6 +55,7 @@ export interface ServiceItem {
   id: string;
   index: string;
   title: string;
+  idealFor: string;
   summary: string;
   outcome: string;
   deliverables: string[];
@@ -69,16 +72,28 @@ export interface ProcessStep {
   deliverable: string;
 }
 
+export interface FaqItem {
+  id: string;
+  question: string;
+  answer: string;
+}
+
 export const STUDIO_EMAIL = 'steve@webvi.be';
 export const STUDIO_BOOKING_URL = 'https://cal.com/webvibe/book';
-export const STUDIO_SITE_URL = 'https://webvi.be/';
+export const STUDIO_SITE_URL = 'https://webvi.be';
+export const STUDIO_TIMEZONE = 'Asia/Manila';
 
 export const NAV_LINKS: NavItem[] = [
-  { label: 'Work', href: '/work', routePath: '/work' },
-  { label: 'Services', href: '/#services', routePath: '/', sectionId: 'services' },
-  { label: 'Process', href: '/#process', routePath: '/', sectionId: 'process' },
-  { label: 'Studio', href: '/#studio', routePath: '/', sectionId: 'studio' },
-  { label: 'Contact', href: '/#contact', routePath: '/', sectionId: 'contact' },
+  { id: 'home', label: 'Home', href: '/', routePath: '/' },
+  { id: 'studio', label: 'Studio', href: '/#studio', routePath: '/', sectionId: 'studio' },
+  { id: 'work', label: 'Work', href: '/work', routePath: '/work' },
+  { id: 'services', label: 'Services', href: '/#services', routePath: '/', sectionId: 'services' },
+  { id: 'process', label: 'Process', href: '/#process', routePath: '/', sectionId: 'process' },
+];
+
+export const FOOTER_LINKS: NavItem[] = [
+  ...NAV_LINKS,
+  { id: 'contact', label: 'Contact', href: '/#contact', routePath: '/', sectionId: 'contact' },
 ];
 
 export const STUDIO_PHOTOS = {
@@ -118,6 +133,8 @@ export const CASE_STUDIES: CaseStudy[] = [
       'Aspiring analysts and trainees often struggle when switching between disconnected spreadsheet tools, local SQL setups, and static quiz forms that give no immediate visual feedback or verifiable proof of completion.',
     solution:
       'We engineered a unified, browser-native learning laboratory combining a live spreadsheet transformation engine, real-time Bar/Pie visualization, interactive SQL sandboxes, per-account cloud sync, downloadable PDF/PNG score certificates, and an Instructor Access Control panel.',
+    outcome:
+      'Gives trainees hands-on browser feedback without local installs while issuing verifiable PDF/PNG completion reports for instructors and cohorts.',
     highlights: [
       { value: '4 Modules', label: 'Hands-on spreadsheet & SQL labs' },
       { value: 'In-Browser', label: 'Live Excel engine & chart visualization' },
@@ -154,6 +171,8 @@ export const CASE_STUDIES: CaseStudy[] = [
       'Training coordinators and Level III coaches needed an error-free way to reconcile multi-batch cohort payouts, split payment tranches, withholding tax deductions, and non-taxable reimbursements without fragile manual spreadsheets.',
     solution:
       'We built a dedicated billing portal that structures cohort line items, automates EWT and tax-free reimbursement math, formats clean print-ready Statements of Account, and embeds QR Ph payment details directly on every statement.',
+    outcome:
+      'Turns multi-batch cohort reconciliation into an instant, print-ready billing workflow with accurate EWT breakdowns and scannable QR Ph remittance.',
     highlights: [
       { value: 'Print-Ready', label: 'Formatted Statement of Account output' },
       { value: 'EWT + Split', label: 'Automated tranche & withholding math' },
@@ -190,6 +209,8 @@ export const CASE_STUDIES: CaseStudy[] = [
       'Enthusiasts and keyboard builders typically jump between separate sites to test raw typing speed, practice touch-typing without visual prompts, and diagnose chattering or dead switches on 109-key layouts.',
     solution:
       'We designed a responsive, low-latency browser workspace uniting a precision WPM benchmark, a distraction-free blind typing arena, and a full 109-key diagnostic matrix with tactile switch audio and exportable session logs.',
+    outcome:
+      'Consolidates speed benchmarking, blind practice, and hardware switch testing into one fast browser utility with exportable session history.',
     highlights: [
       { value: '109-Key', label: 'Full mechanical switch diagnostic matrix' },
       { value: 'Live Stats', label: 'Real-time WPM, accuracy & key telemetry' },
@@ -226,6 +247,8 @@ export const CASE_STUDIES: CaseStudy[] = [
       'Balancing dual audiences—busy founders seeking reliable IT/administrative automation and trainees evaluating TESDA Level III coaching—without muddying the core positioning or booking path.',
     solution:
       'We structured a clear editorial hierarchy anchored by the signature ethos "Simplify. Organize. Automate. Assistified.", pairing service clarity, certification credibility, and frictionless client inquiry pathways.',
+    outcome:
+      'Presents executive VA capabilities and TESDA Level III coaching under one fast flagship with clear conversion paths for both founders and trainees.',
     highlights: [
       { value: 'TESDA III', label: 'Certified Coach & IT/Admin positioning' },
       { value: 'Dual Focus', label: 'Client automation & training clarity' },
@@ -262,6 +285,8 @@ export const CASE_STUDIES: CaseStudy[] = [
       'Mid-month retainer upgrades, early contract cancellations, and overtime adjustments previously required error-prone manual date math and hand-built billing summaries.',
     solution:
       'We engineered a deterministic rule-based calculator that handles calendar-day prorations, refund breakdowns, and overtime multipliers instantly, outputting clean invoice-ready summaries and spreadsheet exports.',
+    outcome:
+      'Eliminates manual billing errors on mid-month cancellations, retainer changes, and overtime reconciliations with ready-to-send spreadsheet exports.',
     highlights: [
       { value: 'Proration', label: 'Automated retainer & cancellation math' },
       { value: 'Overtime', label: 'Exact refund & billable hour rules' },
@@ -298,6 +323,8 @@ export const CASE_STUDIES: CaseStudy[] = [
       'Prompt templates and operational SOPs scattered across docs and chat threads lead to inconsistent outputs and slow onboarding for new virtual assistants.',
     solution:
       'We built a fast, searchable workflow library organized by department with variable placeholders, copy-ready prompt blocks, and consistent execution guidelines accessible in one click.',
+    outcome:
+      'Standardizes daily AI output across remote VA and project management teams with one-click prompt access and faster team onboarding.',
     highlights: [
       { value: '1-Click', label: 'Instant standardized prompt copy' },
       { value: 'Cross-Team', label: 'Department-indexed SOP library' },
@@ -334,6 +361,8 @@ export const CASE_STUDIES: CaseStudy[] = [
       'Growing service operations easily lose visibility on quiet or overdue client accounts when follow-ups depend on manual calendar checks and copy-pasted status emails.',
     solution:
       'We crafted an operations dashboard and Google Sheets-connected workflow that tracks cadence thresholds, highlights accounts needing attention, and drafts personalized Gmail check-ins ready for review.',
+    outcome:
+      'Replaces manual calendar auditing with automated overdue client alerts and ready-to-send Gmail follow-up drafts synced from Sheets.',
     highlights: [
       { value: 'Cadence', label: 'Automated overdue account detection' },
       { value: 'Gmail Sync', label: 'Tailored outreach draft generation' },
@@ -370,6 +399,8 @@ export const CASE_STUDIES: CaseStudy[] = [
       'Creators building multi-scene AI video narratives waste hours manually aligning visual prompts, negative constraints, scene-by-scene JSON payloads, and narration scripts across separate tools.',
     solution:
       'We designed a streamlined 5-scene studio workspace where creators craft visual prompts, isolate negative constraints, inspect structured JSON scene definitions, and refine synchronized voiceover scripts side by side.',
+    outcome:
+      'Brings prompt craft, negative constraints, 5-scene JSON outputs, and voiceover preparation into one cohesive pre-production workflow.',
     highlights: [
       { value: '5-Scene', label: 'Structured JSON storyboard pipeline' },
       { value: 'Prompt + VO', label: 'Negative prompts & voiceover sync' },
@@ -390,6 +421,7 @@ export const SERVICES: ServiceItem[] = [
     id: 'design-build',
     index: '01',
     title: 'Website Design & Build',
+    idealFor: 'Founders & teams launching a flagship site, portal, or custom web app',
     summary:
       'Flagship marketing sites, interactive web apps, and client portals crafted from first principles—engineered for speed, clarity, and measurable conversion.',
     outcome: 'Built to position your brand as the clear category leader.',
@@ -407,6 +439,7 @@ export const SERVICES: ServiceItem[] = [
     id: 'refresh',
     index: '02',
     title: 'Website Refresh',
+    idealFor: 'Existing businesses whose site feels dated or loses mobile conversions',
     summary:
       'Transform a dated or underperforming site without starting from zero. We sharpen typography, streamline mobile journeys, and unblock conversion friction.',
     outcome: 'Immediate uplift in brand perception and enquiry rate.',
@@ -423,6 +456,7 @@ export const SERVICES: ServiceItem[] = [
     id: 'care',
     index: '03',
     title: 'Ongoing Website Care',
+    idealFor: 'Teams needing steady iteration, new landing pages, and clean maintenance',
     summary:
       'A senior design and engineering partner on retainer—handling iterative landing pages, performance monitoring, backups, and swift content updates.',
     outcome: 'Your digital flagship stays sharp long after launch day.',
@@ -500,3 +534,37 @@ export const STUDIO_PROFILE = {
     },
   ],
 };
+
+export const FAQ_ITEMS: FaqItem[] = [
+  {
+    id: 'faq-timeline',
+    question: 'How long does a typical website or web app build take?',
+    answer:
+      'A focused Website Refresh typically ships in 2–3 weeks, while custom Website Design & Build engagements run 4–6 weeks from strategy kickoff to production launch. Complex interactive tools or client portals are scoped in clear weekly milestones upfront.',
+  },
+  {
+    id: 'faq-pricing',
+    question: 'How do you price projects—hourly billing or fixed scope?',
+    answer:
+      'Every project starts with a fixed written scope, milestone schedule, and transparent price before design begins—so you never face surprise agency overages. Ongoing iteration after launch is available via optional monthly care retainers.',
+  },
+  {
+    id: 'faq-kickoff',
+    question: 'What do we need prepared before starting a project?',
+    answer:
+      'You do not need finished copy or finalized wireframes. Share your core offer, target customers, examples of work you admire, and any existing site URL—we help shape positioning, page structure, copy clarity, and launch engineering together.',
+  },
+  {
+    id: 'faq-ownership',
+    question: 'Do we own the codebase, custom domain, and hosting after launch?',
+    answer:
+      'Yes, 100%. We deploy clean, standard React/TypeScript code directly to your GitHub repository, Cloudflare, Vercel, or GitHub Pages setup with zero proprietary platform lock-in.',
+  },
+  {
+    id: 'faq-timezones',
+    question: 'How does collaboration work across North America, Europe, and APAC time zones?',
+    answer:
+      'We pair quick 15-minute live alignment calls via Cal.com with async Loom walkthroughs and shared live staging URLs every week—keeping momentum fast without filling your calendar.',
+  },
+];
+

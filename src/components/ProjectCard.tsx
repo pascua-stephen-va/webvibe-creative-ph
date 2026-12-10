@@ -32,7 +32,7 @@ export function ProjectCard({ study, onNavigateCaseStudy }: ProjectCardProps) {
           href={caseStudyHref}
           onClick={handleOpenCaseStudy}
           aria-label={`Open ${study.title} case study`}
-          className="block h-full w-full"
+          className="block h-full w-full rounded-[24px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
         >
           <ProjectArtwork study={study} zoomOnGroupHover />
         </a>
@@ -49,7 +49,7 @@ export function ProjectCard({ study, onNavigateCaseStudy }: ProjectCardProps) {
             href={caseStudyHref}
             onClick={handleOpenCaseStudy}
             aria-label={`View case study — ${study.title}`}
-            className={`inline-flex h-11 min-w-11 items-center justify-center rounded-full px-4 sm:px-2.5 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] sm:group-hover:px-5 focus-visible:px-5 ${pillClasses}`}
+            className={`inline-flex h-11 min-w-11 items-center justify-center rounded-full px-4 sm:px-2.5 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] sm:group-hover:px-5 focus-visible:px-5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${pillClasses}`}
           >
             <span className="grid grid-cols-[1fr] sm:grid-cols-[0fr] sm:group-hover:grid-cols-[1fr] sm:group-focus-within:grid-cols-[1fr] transition-[grid-template-columns] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]">
               <span className="overflow-hidden whitespace-nowrap text-[0.875rem] font-semibold pr-2.5 sm:pr-0 sm:group-hover:pr-2.5 sm:group-focus-within:pr-2.5 transition-[padding] duration-300">
@@ -73,7 +73,7 @@ export function ProjectCard({ study, onNavigateCaseStudy }: ProjectCardProps) {
           <span aria-hidden="true">·</span>
           <span>{study.category}</span>
           <span aria-hidden="true">·</span>
-          <span className="text-[var(--accent)] font-semibold">{study.liveUrlLabel}</span>
+          <span className="text-[var(--accent-text)] font-semibold">{study.liveUrlLabel}</span>
         </div>
 
         <div className="flex items-baseline justify-between gap-4">
@@ -81,7 +81,7 @@ export function ProjectCard({ study, onNavigateCaseStudy }: ProjectCardProps) {
             <a
               href={caseStudyHref}
               onClick={handleOpenCaseStudy}
-              className="transition-colors hover:text-[var(--accent)]"
+              className="rounded transition-colors hover:text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
             >
               {study.title}
             </a>
@@ -90,7 +90,7 @@ export function ProjectCard({ study, onNavigateCaseStudy }: ProjectCardProps) {
             href={study.liveUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-[0.8125rem] font-semibold text-[var(--muted)] transition-colors hover:text-[var(--accent)] whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1 rounded text-[0.8125rem] font-semibold text-[var(--muted)] transition-colors hover:text-[var(--accent)] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
           >
             <span>Visit site</span>
             <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />

@@ -28,7 +28,7 @@ A boutique web design and development agency website built with React, TypeScrip
 ### Installation & Local Development
 
 ```bash
-npm install --legacy-peer-deps
+npm install
 npm run dev
 ```
 
@@ -66,7 +66,7 @@ The development server runs at `http://localhost:3000`.
 
 ## Deployment (GitHub Pages)
 
-This repository includes `.github/workflows/deploy.yml`, which automatically runs `npm install --legacy-peer-deps`, builds the site into `./dist`, and deploys it to GitHub Pages on every push to `main` (or manual dispatch).
+This repository includes `.github/workflows/deploy.yml`, which automatically runs `npm install`, builds the site into `./dist`, and deploys it to GitHub Pages on every push to `main` (or manual dispatch).
 
 To activate deployment on GitHub:
 

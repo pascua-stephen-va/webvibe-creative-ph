@@ -449,6 +449,103 @@ export function getAdjacentProjects<T extends { slug: string }>(
   return { previous, next };
 }
 
+export type NavKey = 'home' | 'studio' | 'work' | 'services' | 'process' | 'contact';
 
+export function resolveActiveNavKey(
+  view: AppRoute['view'],
+  activeHomeSection: string
+): NavKey | null {
+  if (view === 'work' || view === 'case-study') {
+    return 'work';
+  }
+  if (view === 'not-found') {
+    return null;
+  }
 
+  switch (activeHomeSection) {
+    case 'studio':
+      return 'studio';
+    case 'services':
+      return 'services';
+    case 'process':
+    case 'faq':
+      return 'process';
+    case 'contact':
+      return 'contact';
+    default:
+      return 'home';
+  }
+}
 
+export interface RouteSeoMeta {
+  title: string;
+  description: string;
+  canonicalUrl: string;
+  ogType: 'website' | 'article';
+}
+
+export interface CaseStudySeoInput {
+  slug: string;
+  title: string;
+  shortDescription: string;
+  category: string;
+}
+
+export function buildCanonicalUrl(siteOrigin: string, routePath: string): string {
+  const cleanOrigin = siteOrigin.replace(/\/+$/, '');
+  const cleanPath = routePath === '/' ? '/' : routePath.startsWith('/') ? routePath : `/${routePath}`;
+  return `${cleanOrigin}${cleanPath}`;
+}
+
+export function getRouteSeoMeta(
+  route: AppRoute,
+  studies: readonly CaseStudySeoInput[],
+  siteOrigin = 'https://webvi.be'
+): RouteSeoMeta {
+  if (route.view === 'work') {
+    return {
+      title: 'Work — WebVibe Studio',
+      description:
+        'Explore 8 live web applications, financial portals, AI workflow tools, and custom websites designed and engineered by WebVibe Studio.',
+      canonicalUrl: buildCanonicalUrl(siteOrigin, '/work'),
+      ogType: 'website',
+    };
+  }
+
+  if (route.view === 'case-study') {
+    const matched = studies.find((item) => item.slug === route.slug);
+    if (matched) {
+      return {
+        title: `${matched.title} — WebVibe Studio`,
+        description: matched.shortDescription,
+        canonicalUrl: buildCanonicalUrl(siteOrigin, `/work/${matched.slug}`),
+        ogType: 'article',
+      };
+    }
+    return {
+      title: 'Page Not Found — WebVibe Studio',
+      description:
+        'The requested case study could not be found. Browse live builds and capabilities from WebVibe Studio.',
+      canonicalUrl: buildCanonicalUrl(siteOrigin, `/work/${route.slug}`),
+      ogType: 'website',
+    };
+  }
+
+  if (route.view === 'not-found') {
+    return {
+      title: 'Page Not Found — WebVibe Studio',
+      description:
+        'The requested page could not be found on WebVibe Studio. Explore our live web builds or start a project.',
+      canonicalUrl: buildCanonicalUrl(siteOrigin, route.path),
+      ogType: 'website',
+    };
+  }
+
+  return {
+    title: 'WebVibe Studio — Boutique Web Design & Development Agency',
+    description:
+      'WebVibe Studio designs and engineers custom websites, client portals, and interactive web applications for ambitious founders and service teams worldwide.',
+    canonicalUrl: buildCanonicalUrl(siteOrigin, '/'),
+    ogType: 'website',
+  };
+}

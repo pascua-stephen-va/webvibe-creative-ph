@@ -1,78 +1,109 @@
 import { BadgeCheck } from 'lucide-react';
-import type { ThemeMode } from '../utils/studioLogic';
+import { buildAppPath, type ThemeMode } from '../utils/studioLogic';
 import { HeroShaderCanvas } from './HeroShaderCanvas';
 import { RollButton } from './RollButton';
 
 interface HeroProps {
   theme: ThemeMode;
+  onNavigateWork: () => void;
+  onNavigateContact: () => void;
 }
 
-export function Hero({ theme }: HeroProps) {
+export function Hero({ theme, onNavigateWork, onNavigateContact }: HeroProps) {
+  const workHref = buildAppPath('/work', import.meta.env.BASE_URL);
+  const contactHref = buildAppPath('/', import.meta.env.BASE_URL, 'contact');
+
   return (
     <section
       id="top"
-      className="relative flex min-h-[100svh] w-full flex-col justify-end overflow-hidden pt-28 pb-12 sm:pb-16 lg:pb-20"
+      className="relative flex min-h-[100svh] w-full flex-col justify-end overflow-hidden pt-28 pb-10 sm:pt-32 sm:pb-14 lg:pb-16"
     >
       <HeroShaderCanvas theme={theme} />
 
       <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12">
-        <div className="max-w-[1040px]">
-          {/* Studio badge with purple dot */}
-          <div className="inline-flex items-center gap-2.5 rounded-full border border-[var(--border)] bg-[var(--surface)]/85 px-4 py-1.5 backdrop-blur-md">
-            <span
-              aria-hidden="true"
-              className="h-2 w-2 rounded-full bg-[var(--accent)]"
-            />
-            <span className="text-[0.875rem] font-semibold tracking-[-0.01em] text-[var(--ink)]">
-              WebVibe Studio
+        <div className="max-w-[980px]">
+          <p className="inline-flex items-center gap-2 text-[0.875rem] font-semibold tracking-[-0.01em] text-[var(--accent-text)]">
+            <span>WebVibe Studio</span>
+            <span aria-hidden="true" className="text-[var(--muted)]">
+              ·
             </span>
-          </div>
+            <span className="text-[var(--muted)] font-medium">
+              Boutique Web Design &amp; Engineering
+            </span>
+          </p>
 
-          {/* Fluid H1 */}
-          <h1 className="mt-6 text-[clamp(1.75rem,7vw,4.2rem)] font-bold leading-[1.08] tracking-[-0.03em] text-[var(--ink)] [text-wrap:balance]">
-            We craft digital experiences for brands ready to dominate their category online.
+          <h1 className="mt-4 text-[clamp(2rem,5.4vw,4.15rem)] font-bold leading-[1.06] tracking-[-0.035em] text-[var(--ink)] [text-wrap:balance]">
+            We design &amp; engineer fast web apps and flagship sites that convert.
           </h1>
 
-          {/* CTA Row: Purple pill CTA + Certified Partner featured trust badge */}
-          <div className="mt-8 sm:mt-10 flex flex-wrap items-center gap-4 sm:gap-6">
+          <p className="mt-5 max-w-[58ch] text-[1.03rem] sm:text-[1.125rem] leading-[1.65] text-[var(--muted)]">
+            Built directly with ambitious founders and service teams—combining clear positioning, editorial craft, and sub-second React engineering without agency handoffs.
+          </p>
+
+          {/* Dual CTA Hierarchy + Trust Signal */}
+          <div className="mt-8 sm:mt-9 flex flex-wrap items-center gap-3.5 sm:gap-4">
             <RollButton
-              label="Let’s talk about your project"
-              href="#contact"
+              label="Start a project"
+              href={contactHref}
+              variant="primary"
               size="lg"
+              onClick={(e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                e.preventDefault();
+                onNavigateContact();
+              }}
+            />
+
+            <RollButton
+              label="Explore our work"
+              href={workHref}
+              variant="surface"
+              size="lg"
+              onClick={(e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                e.preventDefault();
+                onNavigateWork();
+              }}
             />
 
             <div
-              className="inline-flex items-center gap-3 rounded-full border border-[var(--border)] bg-[var(--surface)]/90 px-4 py-2.5 backdrop-blur-md"
-              aria-label="Certified Partner studio recognition"
+              className="hidden xl:inline-flex items-center gap-2.5 pl-3 text-[0.8125rem] text-[var(--muted)]"
+              aria-label="Senior studio standard"
             >
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[var(--accent-soft)] text-[var(--accent)] shrink-0">
-                <BadgeCheck className="h-4 w-4" aria-hidden="true" />
-              </span>
-              <div className="leading-tight">
-                <p className="text-[0.8125rem] font-bold text-[var(--ink)]">
-                  Certified Partner
-                </p>
-                <p className="text-[0.75rem] text-[var(--muted)]">
-                  Design &amp; Engineering Excellence
-                </p>
-              </div>
+              <BadgeCheck className="h-4 w-4 text-[var(--accent)] shrink-0" aria-hidden="true" />
+              <span>Fixed scope · Direct senior build</span>
             </div>
           </div>
         </div>
 
-        {/* Full-width editorial anchor strip aligned with floating header */}
-        <div className="mt-10 sm:mt-14 flex w-full flex-wrap items-center justify-between gap-4 border-t border-[var(--border)]/80 pt-5 text-[0.8125rem] text-[var(--muted)]">
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <span>Boutique Web Design &amp; Development</span>
-            <span aria-hidden="true">·</span>
-            <span>Strategy, Identity &amp; High-Conversion Engineering</span>
+        {/* Full-width adjacent proof & jump strip */}
+        <div className="mt-10 sm:mt-14 grid grid-cols-2 gap-4 border-t border-[var(--border)]/85 pt-5 text-[0.8125rem] sm:grid-cols-4 sm:gap-6">
+          <div>
+            <p className="font-['Plus_Jakarta_Sans'] text-[1.1rem] font-bold text-[var(--ink)] tabular-nums">
+              8+ live apps
+            </p>
+            <p className="mt-0.5 text-[var(--muted)]">Shipped on webvi.be</p>
           </div>
-          <a
-            href="#work"
-            className="font-semibold text-[var(--ink)] transition-colors hover:text-[var(--accent)] whitespace-nowrap"
-          >
-            Explore selected work ↓
-          </a>
+          <div>
+            <p className="font-['Plus_Jakarta_Sans'] text-[1.1rem] font-bold text-[var(--ink)] tabular-nums">
+              2–6 weeks
+            </p>
+            <p className="mt-0.5 text-[var(--muted)]">Fixed-scope turnaround</p>
+          </div>
+          <div>
+            <p className="font-['Plus_Jakarta_Sans'] text-[1.1rem] font-bold text-[var(--ink)]">
+              100% senior-led
+            </p>
+            <p className="mt-0.5 text-[var(--muted)]">Zero junior handoffs</p>
+          </div>
+          <div className="flex items-end sm:justify-end">
+            <a
+              href="#work"
+              className="font-semibold text-[var(--ink)] transition-colors hover:text-[var(--accent)] whitespace-nowrap rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
+            >
+              Selected projects ↓
+            </a>
+          </div>
         </div>
       </div>
     </section>

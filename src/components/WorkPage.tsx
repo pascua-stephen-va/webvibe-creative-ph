@@ -5,13 +5,15 @@ import { buildAppPath, filterProjectsByCategory } from '../utils/studioLogic';
 import { ProjectCard } from './ProjectCard';
 import { RollButton } from './RollButton';
 import { SectionEyebrow } from './SectionEyebrow';
+import { Card } from './ui/card';
+import { Tabs, type TabOption } from './ui/tabs';
 
 interface WorkPageProps {
   onNavigateHome: (sectionId?: string) => void;
   onNavigateCaseStudy: (slug: string) => void;
 }
 
-const FILTER_OPTIONS: Array<'All' | ProjectCategory> = [
+const FILTER_CATEGORIES: Array<'All' | ProjectCategory> = [
   'All',
   'Operations & FinTech',
   'AI & Creative',
@@ -24,6 +26,12 @@ export function WorkPage({ onNavigateHome, onNavigateCaseStudy }: WorkPageProps)
   const filteredProjects = filterProjectsByCategory(CASE_STUDIES, activeCategory);
   const homeHref = buildAppPath('/', import.meta.env.BASE_URL);
   const contactHref = buildAppPath('/', import.meta.env.BASE_URL, 'contact');
+
+  const tabOptions: TabOption<'All' | ProjectCategory>[] = FILTER_CATEGORIES.map((category) => ({
+    value: category,
+    label: category,
+    count: filterProjectsByCategory(CASE_STUDIES, category).length,
+  }));
 
   const handleBackHome = (event: React.MouseEvent<HTMLAnchorElement>) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
@@ -39,7 +47,7 @@ export function WorkPage({ onNavigateHome, onNavigateCaseStudy }: WorkPageProps)
         <a
           href={homeHref}
           onClick={handleBackHome}
-          className="inline-flex items-center gap-2 text-[0.875rem] font-semibold text-[var(--muted)] transition-colors hover:text-[var(--accent)]"
+          className="inline-flex items-center gap-2 text-[0.875rem] font-semibold text-[var(--muted)] transition-colors hover:text-[var(--accent)] rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           <span>Back to home</span>
@@ -62,39 +70,14 @@ export function WorkPage({ onNavigateHome, onNavigateCaseStudy }: WorkPageProps)
           </p>
         </div>
 
-        {/* Category Filter Tabs */}
-        <div
-          role="tablist"
-          aria-label="Filter projects by category"
-          className="mt-10 flex flex-wrap items-center gap-2 border-b border-[var(--border)] pb-6"
-        >
-          {FILTER_OPTIONS.map((category) => {
-            const active = activeCategory === category;
-            const count = filterProjectsByCategory(CASE_STUDIES, category).length;
-            return (
-              <button
-                key={category}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => setActiveCategory(category)}
-                className={`inline-flex h-10 items-center gap-2 rounded-full px-4 text-[0.85rem] font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
-                  active
-                    ? 'bg-[var(--accent)] text-[var(--accent-ink)]'
-                    : 'border border-[var(--border)] bg-[var(--surface)] text-[var(--muted)] hover:border-[var(--accent)] hover:text-[var(--ink)]'
-                }`}
-              >
-                <span>{category}</span>
-                <span
-                  className={`text-[0.75rem] tabular-nums ${
-                    active ? 'text-[var(--accent-ink)]/85' : 'text-[var(--muted)]'
-                  }`}
-                >
-                  {count}
-                </span>
-              </button>
-            );
-          })}
+        {/* Keyboard-accessible Category Filter Tabs */}
+        <div className="mt-10 border-b border-[var(--border)] pb-6">
+          <Tabs
+            value={activeCategory}
+            onChange={setActiveCategory}
+            options={tabOptions}
+            ariaLabel="Filter projects by category"
+          />
         </div>
 
         {/* Filtered Projects Grid */}
@@ -108,8 +91,8 @@ export function WorkPage({ onNavigateHome, onNavigateCaseStudy }: WorkPageProps)
           ))}
         </div>
 
-        {/* Bottom CTA band */}
-        <div className="mt-20 flex flex-col justify-between gap-6 rounded-[24px] border border-[var(--border)] bg-[var(--surface)] p-7 sm:p-10 md:flex-row md:items-center">
+        {/* Bottom Conversion CTA */}
+        <Card className="mt-20 flex flex-col justify-between gap-6 p-7 sm:p-10 md:flex-row md:items-center">
           <div>
             <h2 className="text-[1.45rem] sm:text-[1.75rem] font-bold tracking-[-0.03em] text-[var(--ink)]">
               Have a tool, portal, or flagship site in mind?
@@ -128,7 +111,7 @@ export function WorkPage({ onNavigateHome, onNavigateCaseStudy }: WorkPageProps)
               onNavigateHome('contact');
             }}
           />
-        </div>
+        </Card>
       </div>
     </div>
   );

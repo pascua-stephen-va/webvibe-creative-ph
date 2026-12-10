@@ -32,22 +32,16 @@ export default defineConfig(() => {
     plugins: [
       react(),
       tailwindcss(),
-      // Copies src/assets into dist/ and emits GitHub Pages 404.html plus static
-      // route shells for /work and /work/:slug so clean URLs resolve reliably.
+      // Emits GitHub Pages 404.html plus static route shells for /work and
+      // /work/:slug so clean URLs resolve reliably without duplicate image copies.
       {
-        name: 'copy-unbundled-src-assets',
+        name: 'github-pages-spa-fallback',
         apply: 'build',
         closeBundle(error?: Error): void {
           if (error) {
             return;
           }
           const distDir = path.resolve(__dirname, 'dist');
-          const srcAssets = path.resolve(__dirname, 'src/assets');
-          const distAssets = path.resolve(distDir, 'src/assets');
-          if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
-            fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
-          }
-
           const indexHtmlPath = path.resolve(distDir, 'index.html');
           if (!fs.existsSync(indexHtmlPath)) {
             return;

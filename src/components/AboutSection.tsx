@@ -29,8 +29,11 @@ function StudioImageFrame({
           <img
             src={src}
             alt={alt}
+            width={1200}
+            height={896}
             referrerPolicy="no-referrer"
             loading="lazy"
+            decoding="async"
             onError={() => setFailed(true)}
             className="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
           />

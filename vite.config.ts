@@ -4,15 +4,36 @@ import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
 
+const CASE_STUDY_SLUGS = [
+  'data-analytics-101',
+  'vibebill',
+  'kinetictype',
+  'assistifysteve-portfolio',
+  'taskadjust',
+  'taskscript',
+  'taskpulse',
+  'a-script-2-scene',
+];
+
+function normalizeViteBase(rawBase?: string): string {
+  const trimmed = (rawBase || '/').trim();
+  if (!trimmed || trimmed === '/') {
+    return '/';
+  }
+  const withLeading = trimmed.startsWith('/') ? trimmed : `/${trimmed}`;
+  return withLeading.endsWith('/') ? withLeading : `${withLeading}/`;
+}
+
 export default defineConfig(() => {
+  const base = normalizeViteBase(process.env.VITE_BASE_PATH);
+
   return {
-    base: './',
+    base,
     plugins: [
       react(),
       tailwindcss(),
-      // Copies src/assets into dist/ so root-relative URLs like
-      // "/src/assets/images/..." (e.g. generate_image output) still resolve
-      // in production builds. Do not remove.
+      // Copies src/assets into dist/ and emits GitHub Pages 404.html plus static
+      // route shells for /work and /work/:slug so clean URLs resolve reliably.
       {
         name: 'copy-unbundled-src-assets',
         apply: 'build',
@@ -25,6 +46,21 @@ export default defineConfig(() => {
           const distAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
+          }
+
+          const indexHtmlPath = path.resolve(distDir, 'index.html');
+          if (!fs.existsSync(indexHtmlPath)) {
+            return;
+          }
+
+          const indexHtml = fs.readFileSync(indexHtmlPath, 'utf8');
+          fs.writeFileSync(path.resolve(distDir, '404.html'), indexHtml, 'utf8');
+
+          const staticRoutes = ['work', ...CASE_STUDY_SLUGS.map((slug) => path.join('work', slug))];
+          for (const route of staticRoutes) {
+            const routeDir = path.resolve(distDir, route);
+            fs.mkdirSync(routeDir, {recursive: true});
+            fs.writeFileSync(path.resolve(routeDir, 'index.html'), indexHtml, 'utf8');
           }
         },
       },

@@ -87,10 +87,10 @@ export function AboutSection({ onOpenStudioModal }: AboutSectionProps) {
             <div className="grid grid-cols-2 gap-6 border-y border-[var(--border)] py-5">
               <div>
                 <p className="font-['Plus_Jakarta_Sans'] text-[1.65rem] font-bold tracking-[-0.03em] text-[var(--ink)] tabular-nums">
-                  40+
+                  8+
                 </p>
                 <p className="mt-0.5 text-[0.8125rem] text-[var(--muted)]">
-                  Digital launches across 9 countries
+                  Live web apps &amp; flagship sites
                 </p>
               </div>
               <div>

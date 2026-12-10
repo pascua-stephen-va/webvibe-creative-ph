@@ -1,15 +1,40 @@
+import type { MouseEvent } from 'react';
 import { NAV_LINKS, STUDIO_EMAIL } from '../data/studioContent';
+import { buildAppPath } from '../utils/studioLogic';
 import { WebVibeLogo } from './WebVibeLogo';
 
-export function Footer() {
+interface FooterProps {
+  onNavigate: (routePath: string, sectionId?: string) => void;
+}
+
+export function Footer({ onNavigate }: FooterProps) {
   const year = new Date().getFullYear();
+  const baseUrl = import.meta.env.BASE_URL;
+  const homeHref = buildAppPath('/', baseUrl);
+
+  const handleLinkClick = (
+    event: MouseEvent<HTMLAnchorElement>,
+    routePath: string,
+    sectionId?: string
+  ) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
+      return;
+    }
+    event.preventDefault();
+    onNavigate(routePath, sectionId);
+  };
 
   return (
     <footer className="border-t border-[var(--border)] bg-[var(--surface)] py-12 sm:py-14">
       <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12">
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-center">
           <div className="flex flex-col gap-2">
-            <a href="#top" aria-label="WebVibe Studio home" className="w-fit">
+            <a
+              href={homeHref}
+              onClick={(e) => handleLinkClick(e, '/')}
+              aria-label="WebVibe Studio home"
+              className="w-fit"
+            >
               <WebVibeLogo />
             </a>
             <p className="text-[0.875rem] text-[var(--muted)]">
@@ -30,7 +55,8 @@ export function Footer() {
             {NAV_LINKS.map((item) => (
               <a
                 key={item.href}
-                href={item.href}
+                href={buildAppPath(item.routePath, baseUrl, item.sectionId)}
+                onClick={(e) => handleLinkClick(e, item.routePath, item.sectionId)}
                 className="transition-colors hover:text-[var(--ink)] whitespace-nowrap"
               >
                 {item.label}
@@ -41,12 +67,13 @@ export function Footer() {
 
         <div className="mt-10 flex flex-col justify-between gap-4 border-t border-[var(--border)] pt-6 text-[0.8125rem] text-[var(--muted)] sm:flex-row sm:items-center">
           <p>© {year} WebVibe Studio. Crafted with precision for ambitious brands.</p>
-          <a
-            href="#top"
-            className="w-fit font-semibold text-[var(--ink)] transition-colors hover:text-[var(--accent)]"
+          <button
+            type="button"
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            className="w-fit font-semibold text-[var(--ink)] transition-colors hover:text-[var(--accent)] cursor-pointer"
           >
             Back to top ↑
-          </a>
+          </button>
         </div>
       </div>
     </footer>

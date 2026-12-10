@@ -333,5 +333,122 @@ export async function submitWeb3FormsEnquiry(
   }
 }
 
+export type AppRoute =
+  | { view: 'home' }
+  | { view: 'work' }
+  | { view: 'case-study'; slug: string }
+  | { view: 'not-found'; path: string };
+
+export function normalizeBasePath(baseUrl = '/'): string {
+  const trimmed = baseUrl.trim();
+  if (!trimmed || trimmed === '/' || trimmed === './' || trimmed === '.') {
+    return '/';
+  }
+  const withLeading = trimmed.startsWith('/') ? trimmed : `/${trimmed}`;
+  return withLeading.endsWith('/') ? withLeading : `${withLeading}/`;
+}
+
+export function stripBasePath(pathname: string, baseUrl = '/'): string {
+  const base = normalizeBasePath(baseUrl);
+  let relative = pathname || '/';
+
+  if (base !== '/') {
+    const baseNoTrailing = base.slice(0, -1);
+    if (relative === baseNoTrailing || relative === base) {
+      return '/';
+    }
+    if (relative.startsWith(base)) {
+      relative = relative.slice(base.length - 1);
+    }
+  }
+
+  if (!relative.startsWith('/')) {
+    relative = `/${relative}`;
+  }
+
+  if (relative.length > 1 && relative.endsWith('/')) {
+    relative = relative.slice(0, -1);
+  }
+
+  return relative || '/';
+}
+
+export function parseAppRoute(pathname: string, baseUrl = '/'): AppRoute {
+  const cleanPath = stripBasePath(pathname, baseUrl);
+
+  if (cleanPath === '/' || cleanPath === '/index.html') {
+    return { view: 'home' };
+  }
+
+  if (cleanPath === '/work') {
+    return { view: 'work' };
+  }
+
+  if (cleanPath.startsWith('/work/')) {
+    const slug = cleanPath.slice('/work/'.length);
+    if (slug && !slug.includes('/')) {
+      return { view: 'case-study', slug: decodeURIComponent(slug) };
+    }
+  }
+
+  return { view: 'not-found', path: cleanPath };
+}
+
+export function buildAppPath(routePath: string, baseUrl = '/', hash?: string): string {
+  const base = normalizeBasePath(baseUrl);
+  const cleanRoute = routePath.startsWith('/') ? routePath : `/${routePath}`;
+
+  let fullPath: string;
+  if (cleanRoute === '/') {
+    fullPath = base;
+  } else {
+    fullPath = base === '/' ? cleanRoute : `${base.slice(0, -1)}${cleanRoute}`;
+  }
+
+  if (hash) {
+    const normalizedHash = hash.startsWith('#') ? hash : `#${hash}`;
+    return `${fullPath}${normalizedHash}`;
+  }
+
+  return fullPath;
+}
+
+export function filterProjectsByCategory<T extends { filterCategory: string }>(
+  projects: readonly T[],
+  category: string
+): T[] {
+  if (!category || category === 'All') {
+    return [...projects];
+  }
+  return projects.filter((project) => project.filterCategory === category);
+}
+
+export function getFeaturedProjects<T extends { featured: boolean }>(
+  projects: readonly T[]
+): T[] {
+  return projects.filter((project) => project.featured);
+}
+
+export function getProjectBySlug<T extends { slug: string }>(
+  projects: readonly T[],
+  slug: string
+): T | undefined {
+  return projects.find((project) => project.slug === slug);
+}
+
+export function getAdjacentProjects<T extends { slug: string }>(
+  projects: readonly T[],
+  slug: string
+): { previous: T | null; next: T | null } {
+  const index = projects.findIndex((project) => project.slug === slug);
+  if (index === -1 || projects.length <= 1) {
+    return { previous: null, next: null };
+  }
+  const previous = projects[(index - 1 + projects.length) % projects.length] ?? null;
+  const next = projects[(index + 1) % projects.length] ?? null;
+  return { previous, next };
+}
+
+
 
 

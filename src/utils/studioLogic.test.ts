@@ -264,6 +264,62 @@ test('validateEnquiryField provides real-time per-field feedback for name, email
   );
 });
 
+test('parseAppRoute and buildAppPath handle root, subpath, case-study slugs, and 404 routes', async () => {
+  const { buildAppPath, parseAppRoute } = await import('./studioLogic');
+
+  // Root hosting (webvi.be)
+  assert.deepEqual(parseAppRoute('/'), { view: 'home' });
+  assert.deepEqual(parseAppRoute('/work'), { view: 'work' });
+  assert.deepEqual(parseAppRoute('/work/'), { view: 'work' });
+  assert.deepEqual(parseAppRoute('/work/vibebill'), { view: 'case-study', slug: 'vibebill' });
+  assert.deepEqual(parseAppRoute('/unknown/page'), { view: 'not-found', path: '/unknown/page' });
+
+  // Subpath hosting (e.g., username.github.io/webvibe-studio/)
+  assert.deepEqual(parseAppRoute('/webvibe-studio', '/webvibe-studio/'), { view: 'home' });
+  assert.deepEqual(parseAppRoute('/webvibe-studio/', '/webvibe-studio/'), { view: 'home' });
+  assert.deepEqual(parseAppRoute('/webvibe-studio/work', '/webvibe-studio/'), { view: 'work' });
+  assert.deepEqual(parseAppRoute('/webvibe-studio/work/kinetictype', '/webvibe-studio/'), {
+    view: 'case-study',
+    slug: 'kinetictype',
+  });
+
+  // Path builder
+  assert.equal(buildAppPath('/', '/'), '/');
+  assert.equal(buildAppPath('/work', '/'), '/work');
+  assert.equal(buildAppPath('/', '/', 'contact'), '/#contact');
+  assert.equal(buildAppPath('/work/vibebill', '/webvibe-studio/'), '/webvibe-studio/work/vibebill');
+  assert.equal(buildAppPath('/', '/webvibe-studio/', 'services'), '/webvibe-studio/#services');
+});
+
+test('project filtering, featured selection, and adjacent project lookup work cleanly', async () => {
+  const {
+    filterProjectsByCategory,
+    getAdjacentProjects,
+    getFeaturedProjects,
+    getProjectBySlug,
+  } = await import('./studioLogic');
+
+  const items = [
+    { slug: 'a', featured: true, filterCategory: 'Interactive Labs' },
+    { slug: 'b', featured: false, filterCategory: 'Operations & FinTech' },
+    { slug: 'c', featured: true, filterCategory: 'AI & Creative' },
+  ];
+
+  assert.equal(getFeaturedProjects(items).length, 2);
+  assert.equal(filterProjectsByCategory(items, 'All').length, 3);
+  assert.deepEqual(
+    filterProjectsByCategory(items, 'Operations & FinTech').map((x) => x.slug),
+    ['b']
+  );
+  assert.equal(getProjectBySlug(items, 'c')?.slug, 'c');
+  assert.equal(getProjectBySlug(items, 'missing'), undefined);
+
+  const adjFirst = getAdjacentProjects(items, 'a');
+  assert.equal(adjFirst.previous?.slug, 'c');
+  assert.equal(adjFirst.next?.slug, 'b');
+});
+
+
 
 
 

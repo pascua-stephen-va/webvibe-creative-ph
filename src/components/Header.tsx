@@ -1,9 +1,11 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState, type MouseEvent } from 'react';
 import { MapPin, Menu, Moon, Sun, X } from 'lucide-react';
 import { NAV_LINKS } from '../data/studioContent';
 import {
+  buildAppPath,
   formatLocalStudioTime,
   parseReverseGeocodeCity,
+  type AppRoute,
   type LocalStudioClock,
   type ReverseGeocodePayload,
   type ThemeMode,
@@ -14,6 +16,8 @@ import { WebVibeLogo } from './WebVibeLogo';
 interface HeaderProps {
   theme: ThemeMode;
   onToggleTheme: () => void;
+  activeView: AppRoute['view'];
+  onNavigate: (routePath: string, sectionId?: string) => void;
 }
 
 const CITY_CACHE_KEY = 'webvibe-studio-precise-city';
@@ -70,7 +74,7 @@ async function fetchIpFallbackCity(): Promise<string | null> {
   }
 }
 
-export function Header({ theme, onToggleTheme }: HeaderProps) {
+export function Header({ theme, onToggleTheme, activeView, onNavigate }: HeaderProps) {
   const [preciseCity, setPreciseCity] = useState<string | null>(() => {
     try {
       return window.sessionStorage.getItem(CITY_CACHE_KEY);
@@ -83,6 +87,23 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
     formatLocalStudioTime(new Date(), undefined, preciseCity)
   );
   const [drawerOpen, setDrawerOpen] = useState(false);
+
+  const baseUrl = import.meta.env.BASE_URL;
+  const homeHref = buildAppPath('/', baseUrl);
+  const contactHref = buildAppPath('/', baseUrl, 'contact');
+
+  const handleNavClick = (
+    event: MouseEvent<HTMLAnchorElement | HTMLButtonElement>,
+    routePath: string,
+    sectionId?: string
+  ) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
+      return;
+    }
+    event.preventDefault();
+    setDrawerOpen(false);
+    onNavigate(routePath, sectionId);
+  };
 
   const saveResolvedCity = useCallback((city: string) => {
     setPreciseCity(city);
@@ -166,7 +187,8 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
           {/* Left: Wave/pulse logo + Navigation links */}
           <div className="flex items-center gap-6 xl:gap-8 min-w-0">
             <a
-              href="#top"
+              href={homeHref}
+              onClick={(e) => handleNavClick(e, '/')}
               aria-label="WebVibe Studio home"
               className="rounded-full focus-visible:outline-offset-4"
             >
@@ -177,15 +199,26 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
               aria-label="Main navigation"
               className="hidden lg:flex items-center gap-6 text-[0.875rem] font-medium text-[var(--muted)]"
             >
-              {NAV_LINKS.map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  className="relative py-1 whitespace-nowrap shrink-0 transition-colors duration-150 hover:text-[var(--ink)] after:absolute after:inset-x-0 after:bottom-0 after:h-[1.5px] after:origin-left after:scale-x-0 after:bg-[var(--accent)] after:transition-transform after:duration-200 hover:after:scale-x-100"
-                >
-                  {item.label}
-                </a>
-              ))}
+              {NAV_LINKS.map((item) => {
+                const isWorkActive =
+                  item.routePath === '/work' &&
+                  (activeView === 'work' || activeView === 'case-study');
+                return (
+                  <a
+                    key={item.href}
+                    href={buildAppPath(item.routePath, baseUrl, item.sectionId)}
+                    onClick={(e) => handleNavClick(e, item.routePath, item.sectionId)}
+                    aria-current={isWorkActive ? 'page' : undefined}
+                    className={`relative py-1 whitespace-nowrap shrink-0 transition-colors duration-150 hover:text-[var(--ink)] after:absolute after:inset-x-0 after:bottom-0 after:h-[1.5px] after:origin-left after:bg-[var(--accent)] after:transition-transform after:duration-200 hover:after:scale-x-100 ${
+                      isWorkActive
+                        ? 'text-[var(--ink)] font-semibold after:scale-x-100'
+                        : 'after:scale-x-0'
+                    }`}
+                  >
+                    {item.label}
+                  </a>
+                );
+              })}
             </nav>
           </div>
 
@@ -223,7 +256,12 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
             </button>
 
             <div className="hidden sm:block">
-              <RollButton label="Start a project" href="#contact" size="sm" />
+              <RollButton
+                label="Start a project"
+                href={contactHref}
+                size="sm"
+                onClick={(e) => handleNavClick(e, '/', 'contact')}
+              />
             </div>
 
             <button
@@ -291,8 +329,8 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
             {NAV_LINKS.map((item) => (
               <a
                 key={item.href}
-                href={item.href}
-                onClick={() => setDrawerOpen(false)}
+                href={buildAppPath(item.routePath, baseUrl, item.sectionId)}
+                onClick={(e) => handleNavClick(e, item.routePath, item.sectionId)}
                 className="flex items-center justify-between border-b border-[var(--border)] py-3.5 font-['Plus_Jakarta_Sans'] text-[1.25rem] font-bold text-[var(--ink)] transition-colors hover:text-[var(--accent)]"
               >
                 <span>{item.label}</span>
@@ -306,10 +344,10 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
           <div className="mt-6">
             <RollButton
               label="Start a project"
-              href="#contact"
+              href={contactHref}
               size="lg"
               className="w-full"
-              onClick={() => setDrawerOpen(false)}
+              onClick={(e) => handleNavClick(e, '/', 'contact')}
             />
           </div>
         </div>

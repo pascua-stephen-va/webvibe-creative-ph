@@ -1,14 +1,14 @@
 # WebVibe Studio
 
-A boutique web design and development agency website built with React, TypeScript, Vite, and Tailwind CSS. Features a custom WebGL fluted-glass shader hero, editorial case study modals, interactive service and process sections, local time awareness, dark/light theme persistence, and a validated enquiry & call-booking workflow.
+A boutique web design and development agency website built with React, TypeScript, Vite, and Tailwind CSS. Features a custom WebGL fluted-glass shader hero, multi-page clean URL routing (`/`, `/work`, `/work/:slug`), a filterable portfolio of live `*.webvi.be` web applications, local time awareness, dark/light theme persistence, and a validated enquiry & Cal.com call-booking workflow.
 
 ## Highlights
 
+- **Multi-Page Portfolio Architecture** — Featured showcase on `/`, filterable 8-project directory on `/work`, and shareable case study pages on `/work/:slug` with live site links.
 - **Interactive WebGL Fluted-Glass Hero** — Smooth pointer-reactive shader canvas with CSS fallback and reduced-motion support.
 - **Light & Dark Theme System** — Persistent theme preference with flicker-free initialization before first paint.
-- **Editorial Case Studies & Studio Modal** — Detailed project breakdowns, metrics, and deliverables with direct project-inquiry prefill.
-- **Services, Process & Contact** — Structured service tracks, four-phase delivery workflow, real-time local studio clock, validated enquiry form, and discovery call scheduling.
-- **GitHub Pages Ready** — Relative Vite asset base (`./`), `.nojekyll`, and an automated GitHub Actions build & deploy workflow.
+- **Services, Process & Contact** — Structured service tracks, four-phase delivery workflow, real-time local studio clock, Web3Forms + `mailto:` fallback enquiry form, and Cal.com scheduling.
+- **GitHub Pages Clean URLs Ready** — Base-aware Vite build (`VITE_BASE_PATH`), automatic `404.html` + static route shells for `/work` and `/work/:slug`, `.nojekyll`, and GitHub Actions CI/CD.
 
 ## Tech Stack
 

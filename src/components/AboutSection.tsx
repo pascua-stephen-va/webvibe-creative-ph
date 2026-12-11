@@ -40,7 +40,7 @@ function StudioImageFrame({
         ) : (
           <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[var(--surface-subtle)] to-[var(--accent-soft)] p-6 text-center">
             <span className="font-['Plus_Jakarta_Sans'] text-sm font-semibold text-[var(--ink)]">
-              WebVibe Studio
+              WebVibe Creative PH
             </span>
             <span className="mt-1 text-xs text-[var(--muted)]">{caption}</span>
           </div>

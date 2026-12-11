@@ -24,7 +24,7 @@ export function NotFoundPage({
           We couldn&apos;t find that page.
         </h1>
         <p className="mt-4 max-w-[52ch] text-[1rem] leading-[1.68] text-[var(--muted)]">
-          The route <span className="font-semibold text-[var(--ink)]">{missingPath}</span> does not match a page or case study on WebVibe Studio.
+          The route <span className="font-semibold text-[var(--ink)]">{missingPath}</span> does not match a page or case study on WebVibe Creative PH.
         </p>
 
         <div className="mt-8 flex flex-wrap items-center gap-3.5">

@@ -229,7 +229,7 @@ export function validateCallBooking(input: {
 export function buildEnquiryPlainText(data: EnquiryFormData): string {
   const location = data.location.trim() || 'Remote / Worldwide';
   const lines = [
-    'Hi WebVibe Studio,',
+    'Hi WebVibe Creative PH,',
     '',
     'I would like to start a project enquiry with the details below:',
     '',
@@ -282,8 +282,8 @@ export function buildWeb3FormsPayload(
 ): Web3FormsPayload {
   return {
     access_key: accessKey.trim(),
-    subject: `New WebVibe Studio Inquiry from ${data.name.trim()}`,
-    from_name: 'WebVibe Studio',
+    subject: `New WebVibe Creative PH Inquiry from ${data.name.trim()}`,
+    from_name: 'WebVibe Creative PH',
     replyto: data.email.trim(),
     name: data.name.trim(),
     email: data.email.trim(),
@@ -504,9 +504,9 @@ export function getRouteSeoMeta(
 ): RouteSeoMeta {
   if (route.view === 'work') {
     return {
-      title: 'Work — WebVibe Studio',
+      title: 'Work — WebVibe Creative PH',
       description:
-        'Explore 8 live web applications, financial portals, AI workflow tools, and custom websites designed and engineered by WebVibe Studio.',
+        'Explore 8 live web applications, financial portals, AI workflow tools, and custom websites designed and engineered by WebVibe Creative PH.',
       canonicalUrl: buildCanonicalUrl(siteOrigin, '/work'),
       ogType: 'website',
     };
@@ -516,16 +516,16 @@ export function getRouteSeoMeta(
     const matched = studies.find((item) => item.slug === route.slug);
     if (matched) {
       return {
-        title: `${matched.title} — WebVibe Studio`,
+        title: `${matched.title} — WebVibe Creative PH`,
         description: matched.shortDescription,
         canonicalUrl: buildCanonicalUrl(siteOrigin, `/work/${matched.slug}`),
         ogType: 'article',
       };
     }
     return {
-      title: 'Page Not Found — WebVibe Studio',
+      title: 'Page Not Found — WebVibe Creative PH',
       description:
-        'The requested case study could not be found. Browse live builds and capabilities from WebVibe Studio.',
+        'The requested case study could not be found. Browse live builds and capabilities from WebVibe Creative PH.',
       canonicalUrl: buildCanonicalUrl(siteOrigin, `/work/${route.slug}`),
       ogType: 'website',
     };
@@ -533,18 +533,18 @@ export function getRouteSeoMeta(
 
   if (route.view === 'not-found') {
     return {
-      title: 'Page Not Found — WebVibe Studio',
+      title: 'Page Not Found — WebVibe Creative PH',
       description:
-        'The requested page could not be found on WebVibe Studio. Explore our live web builds or start a project.',
+        'The requested page could not be found on WebVibe Creative PH. Explore our live web builds or start a project.',
       canonicalUrl: buildCanonicalUrl(siteOrigin, route.path),
       ogType: 'website',
     };
   }
 
   return {
-    title: 'WebVibe Studio — Boutique Web Design & Development Agency',
+    title: 'WebVibe Creative PH — Boutique Web Design & Development Agency',
     description:
-      'WebVibe Studio designs and engineers custom websites, client portals, and interactive web applications for ambitious founders and service teams worldwide.',
+      'WebVibe Creative PH designs and engineers custom websites, client portals, and interactive web applications for ambitious founders and service teams worldwide.',
     canonicalUrl: buildCanonicalUrl(siteOrigin, '/'),
     ogType: 'website',
   };

@@ -62,7 +62,7 @@ export function DetailModal({
 
             <div>
               <div className="flex items-center gap-2 text-[0.8125rem] font-medium text-[var(--muted)] pr-12">
-                <span className="font-semibold text-[var(--accent)]">WebVibe Studio</span>
+                <span className="font-semibold text-[var(--accent-text)]">WebVibe Creative PH</span>
                 <span aria-hidden="true">·</span>
                 <span>{STUDIO_PROFILE.founded}</span>
               </div>

@@ -67,7 +67,7 @@ export function Header({
           <a
             href={homeHref}
             onClick={(e) => handleNavClick(e, '/')}
-            aria-label="WebVibe Studio home"
+            aria-label="WebVibe Creative PH home"
             className="rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)] shrink-0"
           >
             <WebVibeLogo />

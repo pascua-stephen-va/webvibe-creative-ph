@@ -32,7 +32,7 @@ export function Footer({ onNavigate }: FooterProps) {
             <a
               href={homeHref}
               onClick={(e) => handleLinkClick(e, '/')}
-              aria-label="WebVibe Studio home"
+              aria-label="WebVibe Creative PH home"
               className="w-fit rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
             >
               <WebVibeLogo />
@@ -66,7 +66,7 @@ export function Footer({ onNavigate }: FooterProps) {
         </div>
 
         <div className="mt-10 flex flex-col justify-between gap-4 border-t border-[var(--border)] pt-6 text-[0.8125rem] text-[var(--muted)] sm:flex-row sm:items-center">
-          <p>© {year} WebVibe Studio. Crafted with precision for ambitious brands.</p>
+          <p>© {year} WebVibe Creative PH. Crafted with precision for ambitious brands.</p>
           <button
             type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}

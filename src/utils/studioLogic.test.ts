@@ -170,8 +170,8 @@ test('buildWeb3FormsPayload formats all fields including replyto and botcheck', 
   );
 
   assert.equal(payload.access_key, 'test-uuid-key');
-  assert.equal(payload.subject, 'New WebVibe Studio Inquiry from Sam Rivera');
-  assert.equal(payload.from_name, 'WebVibe Studio');
+  assert.equal(payload.subject, 'New WebVibe Creative PH Inquiry from Sam Rivera');
+  assert.equal(payload.from_name, 'WebVibe Creative PH');
   assert.equal(payload.replyto, 'sam@northstar.io');
   assert.equal(payload.service, 'Website Refresh');
   assert.equal(payload.budget, '$10k – $20k');
@@ -210,7 +210,7 @@ test('submitWeb3FormsEnquiry handles success, missing key, non-OK HTTP, API erro
   const parsedBody = JSON.parse(String(capturedInit?.body));
   assert.equal(parsedBody.access_key, 'valid-key');
   assert.equal(parsedBody.replyto, 'sam@northstar.io');
-  assert.equal(parsedBody.from_name, 'WebVibe Studio');
+  assert.equal(parsedBody.from_name, 'WebVibe Creative PH');
   assert.equal(parsedBody.botcheck, false);
 
   // HTTP 500
@@ -347,11 +347,12 @@ test('getRouteSeoMeta returns unique titles, descriptions, and canonical URLs pe
   ];
 
   const homeMeta = getRouteSeoMeta({ view: 'home' }, sampleStudies, 'https://webvi.be');
+  assert.equal(homeMeta.title, 'WebVibe Creative PH — Boutique Web Design & Development Agency');
   assert.equal(homeMeta.canonicalUrl, 'https://webvi.be/');
   assert.equal(homeMeta.ogType, 'website');
 
   const workMeta = getRouteSeoMeta({ view: 'work' }, sampleStudies, 'https://webvi.be');
-  assert.equal(workMeta.title, 'Work — WebVibe Studio');
+  assert.equal(workMeta.title, 'Work — WebVibe Creative PH');
   assert.equal(workMeta.canonicalUrl, 'https://webvi.be/work');
 
   const studyMeta = getRouteSeoMeta(
@@ -359,7 +360,7 @@ test('getRouteSeoMeta returns unique titles, descriptions, and canonical URLs pe
     sampleStudies,
     'https://webvi.be'
   );
-  assert.equal(studyMeta.title, 'VibeBill — WebVibe Studio');
+  assert.equal(studyMeta.title, 'VibeBill — WebVibe Creative PH');
   assert.equal(studyMeta.canonicalUrl, 'https://webvi.be/work/vibebill');
   assert.equal(studyMeta.ogType, 'article');
 });

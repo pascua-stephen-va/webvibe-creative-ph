@@ -1,4 +1,4 @@
-# WebVibe Studio
+# WebVibe Creative PH
 
 A boutique web design and development agency website built with React, TypeScript, Vite, and Tailwind CSS. Features a custom WebGL fluted-glass shader hero, multi-page clean URL routing (`/`, `/work`, `/work/:slug`), a filterable portfolio of live `*.webvi.be` web applications, local time awareness, dark/light theme persistence, and a validated enquiry & Cal.com call-booking workflow.
 

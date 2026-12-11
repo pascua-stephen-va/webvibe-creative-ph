@@ -20,10 +20,15 @@ export function Hero({ theme, onNavigateWork, onNavigateContact }: HeroProps) {
     >
       <HeroShaderCanvas theme={theme} />
 
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[var(--bg)]/92 via-[var(--bg)]/65 to-transparent sm:hidden"
+      />
+
       <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12">
         <div className="max-w-[980px]">
-          <p className="inline-flex items-center gap-2 text-[0.875rem] font-semibold tracking-[-0.01em] text-[var(--accent-text)]">
-            <span>WebVibe Studio</span>
+          <p className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[0.875rem] font-semibold tracking-[-0.01em] text-[var(--accent-text)]">
+            <span className="whitespace-nowrap">WebVibe Creative PH</span>
             <span aria-hidden="true" className="text-[var(--muted)]">
               ·
             </span>

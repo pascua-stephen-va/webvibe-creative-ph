@@ -15,9 +15,10 @@ export function WebVibeLogo({ compact = false, className = '' }: WebVibeLogoProp
       />
       {!compact && (
         <span
-          className="font-['Plus_Jakarta_Sans'] text-[1.0625rem] font-extrabold tracking-[-0.03em] text-[var(--ink)]"
+          className="font-['Plus_Jakarta_Sans'] text-[0.9375rem] sm:text-[1.0625rem] font-extrabold tracking-[-0.03em] text-[var(--ink)]"
         >
-          Web<span className="text-[var(--accent)]">Vibe</span>
+          Web<span className="text-[var(--accent-text)]">Vibe</span>
+          <span className="font-semibold text-[var(--muted)]"> Creative PH</span>
         </span>
       )}
     </span>

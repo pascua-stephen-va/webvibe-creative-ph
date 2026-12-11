@@ -60,7 +60,7 @@ export function WorkPage({ onNavigateHome, onNavigateCaseStudy }: WorkPageProps)
               Production web apps, portals, and digital flagships.
             </h1>
             <p className="mt-4 max-w-[56ch] text-[1.025rem] leading-[1.68] text-[var(--muted)]">
-              Explore every live tool and flagship build engineered across the WebVibe Studio ecosystem—each deployed, interactive, and built for real operational workflows.
+              Explore every live tool and flagship build engineered across the WebVibe Creative PH ecosystem—each deployed, interactive, and built for real operational workflows.
             </p>
           </div>
 

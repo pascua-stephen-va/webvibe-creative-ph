@@ -99,12 +99,12 @@ export const FOOTER_LINKS: NavItem[] = [
 export const STUDIO_PHOTOS = {
   desk: {
     src: studioDeskImg,
-    alt: 'WebVibe Studio desk with typography grid wireframes, ceramic espresso cup, and sketchbook',
+    alt: 'WebVibe Creative PH desk with typography grid wireframes, ceramic espresso cup, and sketchbook',
     caption: 'Editorial typography & grid systems crafted in-house',
   },
   workspace: {
     src: studioWorkspaceImg,
-    alt: 'WebVibe Studio creative directors collaborating over website wireframes in a sunlit oak studio',
+    alt: 'WebVibe Creative PH creative directors collaborating over website wireframes in a sunlit oak studio',
     caption: 'Direct senior collaboration from strategy through launch',
   },
 };
